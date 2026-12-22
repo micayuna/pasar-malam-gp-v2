@@ -2,10 +2,11 @@
 // Copies game/ and screenshots/ to the output directory and writes the
 // dossier the judge reads, with the exact gate caps from the kit.
 import { cpSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-game.ts";
 
-const repo = import.meta.dir;
+const repo = dirname(fileURLToPath(import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(out, { recursive: true });
 cpSync(join(repo, "game"), join(out, "game"), { recursive: true });
